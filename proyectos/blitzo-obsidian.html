@@ -96,6 +96,20 @@
             de <strong>Grok</strong> como respaldo. Conservo tanto la app móvil como la versión completa
             con todas las funciones experimentales que fui acumulando en su evolución.
           </p>
+
+          <h3>Grafo de memoria (corto y largo plazo) y HTMLs dinámicos</h3>
+          <p>
+            La base de datos de Blitzo funcionaba como un <strong>grafo de memoria estructurado</strong>,
+            dividido en categorías y relaciones cruzadas. Para que fuera eficiente, le diseñé un sistema
+            de memoria temporal (buffer dinámico a corto plazo): si ocurría algo puntual —por ejemplo,
+            pedirle ayuda para estudiar para un examen—, lo recordaba durante los días y semanas siguientes,
+            pero después se descartaba para no consumir espacio innecesario, conservando únicamente los
+            eventos y datos relevantes a largo plazo.
+          </p>
+          <p>
+            Además, el asistente podía <strong>crear archivos HTML por sí mismo y abrirlos al instante</strong>
+            para explicarme temas o mostrarme información de forma visual e interactiva.
+          </p>
         </article>
 
         <!-- ================= RESUMEN TÉCNICO LATERAL ================= -->
@@ -106,6 +120,8 @@
               <li><strong>Análisis de pantalla:</strong> Captura y comprensión visual bajo demanda o por intervalos en su fase inicial.</li>
               <li><strong>Barra de acceso rápido:</strong> Lanzador flotante con atajo de teclado sin abrir la ventana principal.</li>
               <li><strong>Respaldo Multi-API:</strong> Cambio automático de Gemini a Grok ante fallos o límites de servicio.</li>
+              <li><strong>Grafo de memoria:</strong> Memoria persistente a largo plazo combinada con un buffer temporal a corto plazo para eventos pasajeros.</li>
+              <li><strong>Generación de HTML:</strong> El agente podía programar y abrir páginas HTML propias para explicar conceptos visualmente.</li>
               <li><strong>Sincronización híbrida:</strong> Conexión remota fuera de casa y servidor local directo dentro de la red doméstica.</li>
             </ul>
           </div>
@@ -154,6 +170,11 @@
           <figure class="media-box">
             <img src="../fotos obsidian/app mobil.png" alt="Aplicación móvil híbrida de Blitzo Obsidian" class="zoomable" data-caption="App móvil híbrida: funciona por fuera y se enlaza al servidor local en casa." />
             <figcaption>5 · App Móvil Híbrida</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos obsidian/grafo de memoria.png" alt="Grafo de memoria estructurado de Blitzo" class="zoomable" data-caption="Grafo de memoria estructurado de Blitzo — Nodos categorizados, relaciones cruzadas y buffer dinámico a corto plazo." />
+            <figcaption>6 · Grafo de Memoria Estructurado</figcaption>
           </figure>
         </div>
       </div>

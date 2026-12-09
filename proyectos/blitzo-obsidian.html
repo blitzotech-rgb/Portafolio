@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blitzo Obsidian: Asistente Personal con IA | Juan David Pinzón Salinas</title>
+  <meta name="description" content="Historia y arquitectura de Blitzo Obsidian: agente de IA con análisis de pantalla, barra rápida, respaldo Gemini/Grok y app móvil híbrida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>Juan David Pinzón <span class="brand-sub">// Blitzo Lab</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index.html#proyectos">← Volver al portafolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CABECERA DEL PROYECTO ================= -->
+    <section class="project-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <a href="../index.html#proyectos" class="back-link">← Volver a proyectos principales</a>
+        <div class="project-badge accent-purple">Agente IA · Escritorio + Móvil Híbrido</div>
+        <h1>Blitzo Obsidian: Asistente Personal con IA</h1>
+        <p class="hero-desc">
+          Un proyecto nacido para llevar la inteligencia artificial más allá de un simple chat:
+          desde un agente proactivo capaz de observar la pantalla e iniciar conversaciones, hasta una
+          versión enfocada en la simplicidad con atajos rápidos, respaldo multi-API y app móvil híbrida.
+        </p>
+
+        <div class="tags" style="margin-top: 18px;">
+          <span>Python</span>
+          <span>Gemini API</span>
+          <span>Grok API (Fallback)</span>
+          <span>Análisis de Pantalla</span>
+          <span>Barra Rápida</span>
+          <span>App Móvil Híbrida</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORIA COMPLETA ================= -->
+    <section class="section">
+      <div class="container story-layout">
+        <article class="story-content">
+          <span class="section-tag">Historia del proyecto</span>
+          <h2>De un asistente proactivo a una arquitectura "menos es más"</h2>
+
+          <p>
+            El proyecto <strong>Blitzo Obsidian</strong> arrancó porque yo ya tenía <em>Blitzo Command Hub</em>,
+            pero se había desviado mucho de su propósito original. Entonces decidí revivir la idea con
+            una cara nueva: dejé a un lado cualquier función externa de utilidades y me enfoqué solamente
+            en la inteligencia artificial.
+          </p>
+
+          <p>
+            En un principio incluso pensé en crearle un cuerpo físico, aunque resultaba demasiado complejo
+            y lo descarté. Aun así, el objetivo seguía siendo construir mi propio asistente al estilo de
+            <em>Jarvis</em> o <em>Cortana</em>: no quería crear solamente una herramienta, sino algo que
+            se sintiera con presencia propia. Al inicio, de forma aleatoria cada 15 a 40 minutos, el
+            asistente observaba mi pantalla, me preguntaba qué estaba haciendo e interactuaba conmigo
+            usando modelos de IA avanzados. Hasta cierto punto realmente se sentía vivo, pero en la
+            práctica interrumpía mucho el flujo de trabajo, así que decidí retirar esa función.
+          </p>
+
+          <h3>El aprendizaje: menos es más</h3>
+          <p>
+            Seguí agregándole muchas herramientas y funciones de todo tipo, pero el resultado era
+            distinto a lo que buscaba: entre más cosas ponía, menos me convencía. Analizando el diseño
+            y pidiendo segunda opinión, llegué a la conclusión de que <strong>menos es más</strong>.
+          </p>
+          <p>
+            Limpié la interfaz y dejé únicamente lo que de verdad aportaba valor: la capacidad de
+            <strong>analizar mi pantalla</strong> cuando lo necesitaba y una <strong>barra de preguntas
+            rápidas</strong> activada con un atajo de teclado para consultar algo al instante sin tener
+            que abrir toda la aplicación.
+          </p>
+
+          <h3>Aplicación móvil híbrida y respaldo multi-API</h3>
+          <p>
+            Después construí la aplicación móvil que acompañaba todo el sistema bajo una arquitectura
+            híbrida: podía funcionar normalmente por fuera de la casa y, al estar dentro de la red local,
+            se conectaba automáticamente a un servidor interno que la misma aplicación de escritorio
+            levantaba para intercambiar datos. Además, implementé un sistema de tolerancia a fallos: si
+            la API de <strong>Gemini</strong> fallaba, la aplicación cambiaba automáticamente a la API
+            de <strong>Grok</strong> como respaldo. Conservo tanto la app móvil como la versión completa
+            con todas las funciones experimentales que fui acumulando en su evolución.
+          </p>
+        </article>
+
+        <!-- ================= RESUMEN TÉCNICO LATERAL ================= -->
+        <aside class="story-sidebar">
+          <div class="sidebar-card">
+            <h3>Características clave</h3>
+            <ul>
+              <li><strong>Análisis de pantalla:</strong> Captura y comprensión visual bajo demanda o por intervalos en su fase inicial.</li>
+              <li><strong>Barra de acceso rápido:</strong> Lanzador flotante con atajo de teclado sin abrir la ventana principal.</li>
+              <li><strong>Respaldo Multi-API:</strong> Cambio automático de Gemini a Grok ante fallos o límites de servicio.</li>
+              <li><strong>Sincronización híbrida:</strong> Conexión remota fuera de casa y servidor local directo dentro de la red doméstica.</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Lo que dejó este proyecto</h3>
+            <p>
+              Fue el proyecto donde entendí que agregar más botones no hace mejor a un software:
+              diseñar la experiencia correcta (y saber qué quitar) es igual de importante que el código.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA DE CAPTURAS ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Galería del proyecto</span>
+          <h2>Evolución visual, barra rápida y aplicación móvil</h2>
+          <p>Haz clic en cualquier imagen para verla en tamaño completo.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="media-box">
+            <img src="../fotos obsidian/primer avatar de blitzo obsidian.png" alt="Primer avatar conceptual de Blitzo Obsidian" class="zoomable" data-caption="Primer avatar conceptual de Blitzo Obsidian en su etapa inicial." />
+            <figcaption>1 · Primer Avatar</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos obsidian/blitzo cuando con la interfas antigua y todas las herramientas.png" alt="Interfaz antigua de Blitzo Obsidian con todas las herramientas" class="zoomable" data-caption="Etapa intermedia: interfaz con todas las herramientas y funciones experimentales antes de simplificarla." />
+            <figcaption>2 · Interfaz Completa (Antigua)</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos obsidian/blitzo en conversacion.png" alt="Blitzo Obsidian en conversación" class="zoomable" data-caption="Versión limpia de Blitzo Obsidian en conversación activa." />
+            <figcaption>3 · Conversación (Versión Limpia)</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos obsidian/barra de preguntas rapidas.png" alt="Barra de preguntas rápidas con atajo de teclado" class="zoomable" data-caption="Barra flotante de preguntas rápidas activada con comando de teclas sin abrir toda la app." />
+            <figcaption>4 · Barra de Preguntas Rápidas</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos obsidian/app mobil.png" alt="Aplicación móvil híbrida de Blitzo Obsidian" class="zoomable" data-caption="App móvil híbrida: funciona por fuera y se enlaza al servidor local en casa." />
+            <figcaption>5 · App Móvil Híbrida</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Juan David Pinzón Salinas · Portafolio de Ingeniería de Sistemas</span>
+      <a href="../index.html#proyectos" style="color: var(--cyan);">← Volver al portafolio principal</a>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

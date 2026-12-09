@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brazo Robótico con Visión IA (Blitzo Serial) | Juan David Pinzón Salinas</title>
+  <meta name="description" content="Historia completa, ingeniería mecánica, cinemática inversa 3D y galería del brazo robótico Blitzo Serial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>Juan David Pinzón <span class="brand-sub">// Blitzo Lab</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index.html#proyectos">← Volver al portafolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CABECERA DEL PROYECTO ================= -->
+    <section class="project-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <a href="../index.html#proyectos" class="back-link">← Volver a proyectos principales</a>
+        <div class="project-badge accent-cyan">Feria de Ciencias · Robótica + Visión IA + Diseño Propio</div>
+        <h1>Blitzo Serial: Brazo Robótico con Visión Espacial</h1>
+        <p class="hero-desc">
+          Un proyecto que armamos desde cero con mi mejor amiga para la feria de ciencias: sin
+          plantillas ni tutoriales de YouTube, con garra propia, doble cámara, cinemática hecha
+          en código y control por voz.
+        </p>
+
+        <div class="tags" style="margin-top: 18px;">
+          <span>Python</span>
+          <span>Arduino</span>
+          <span>Cinemática Inversa 3D</span>
+          <span>Visión Dual-Cam</span>
+          <span>Gemini IA</span>
+          <span>Control por Voz</span>
+          <span>MG996R &amp; SG90</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORIA COMPLETA ================= -->
+    <section class="section">
+      <div class="container story-layout">
+        <article class="story-content">
+          <span class="section-tag">Historia del proyecto</span>
+          <h2>Cómo nació y cómo lo construimos</h2>
+
+          <p>
+            La idea con este proyecto empezó gracias a que soy un poco terco. Nos dijeron que iba a
+            ser la feria de ciencias, que iba a ser grande y que debíamos tener un buen proyecto;
+            además, nos sugirieron buscar en YouTube proyectos que se vieran llamativos y replicarlos.
+            Yo por mi lado dije que no, y me puse a pensar qué hacer por cuenta propia.
+          </p>
+
+          <p>
+            En un principio pensé en hacer el brazo del Doctor Octopus: investigué y saqué un primer
+            prototipo (del cual no hay fotos), pero no era algo realmente bueno. Así que pensé cómo
+            cambiarlo hasta que lo simplifiqué a un brazo robótico. Empezamos con mi mejor amiga a
+            hacer ese brazo, pero una vez más fui muy terco y quería algo grande, así que compré unos
+            servos <strong>MG996R</strong> y de un kit de Arduino saqué <strong>2 SG90</strong>.
+          </p>
+
+          <p>
+            En su día pensé que iba a ser algo de un par de días, y resulta que no. El primer día no
+            supimos cómo hacer las cosas, y a partir del segundo empezamos con la estructura como tal.
+            Ahí nos topamos con un problema: sin pensarlo mucho, yo planeaba poner 2 servos abajo y 2
+            arriba, pero el problema era que quedaba muy ancho, perdería fuerza útil y la inercia lo
+            balancearía mucho. Pensando y apoyándome un poco en inteligencia artificial llegué a una
+            idea: <strong>poner los servos abajo y hacer un paralelogramo para accionar el codo</strong>.
+            Una vez hecho eso, diseñamos la garra y pusimos una base con cartulina para evitar fricción.
+            Solo eso nos tomó <strong>2 semanas</strong>.
+          </p>
+
+          <p>
+            Ya luego me demoré otras <strong>2 semanas</strong> en hacer el programa para controlarlo,
+            ya que hasta ahí solo se controlaba por el monitor serial del Arduino IDE. En un principio
+            lo conecté al Arduino para controlarlo con el <em>numpad</em>, pero la idea era ir a otro
+            nivel. Entonces creé un agente de IA, pero lamentablemente me di cuenta de que alucina
+            mucho con las posiciones físicas.
+          </p>
+
+          <p>
+            Por eso yo mismo programé todo el sistema matemático: en <code>blitzo_serial.py</code> hice
+            la conversión de píxeles de las cámaras a centímetros reales en <code>(X, Y, Z)</code>; en
+            <code>cinematica.py</code> (con <code>calculate_ik</code>) apliqué coordenadas polares
+            (<code>atan2</code>) y la <strong>Ley de Cosenos</strong> para calcular los ángulos de base,
+            hombro y codo; y con <code>alcanzar_posicion</code> y <code>_recalibrar_grupo1_para_destino</code>
+            traduje todo a pulsos de 5° para el Arduino compensando el arco del brazo. Así creé un
+            sistema en el que solamente tocaba rellenar los espacios de coordenadas del <em>Pick &amp; Place</em>,
+            de modo que podía darle órdenes en palabras y el brazo sabía exactamente cómo hacer las
+            cosas. Por último le agregué un sistema de voz, y así junto a mi mejor amiga sacamos adelante
+            este proyecto, que es de los mejores que tengo y del cual estoy muy orgulloso.
+          </p>
+        </article>
+
+        <!-- ================= RESUMEN TÉCNICO LATERAL ================= -->
+        <aside class="story-sidebar">
+          <div class="sidebar-card">
+            <h3>Ficha técnica</h3>
+            <ul>
+              <li><strong>Duración total:</strong> 4 semanas (2 mecánica + 2 software)</li>
+              <li><strong>Equipo:</strong> 2 personas (diseño mecánico + programación e IA)</li>
+              <li><strong>Actuadores:</strong> Servos MG996R (base/hombro/codo) + 2× SG90 (garra)</li>
+              <li><strong>Controlador:</strong> Arduino vía comunicación Serial (5°/paso)</li>
+              <li><strong>Sensores:</strong> Doble cámara (CAM 0 cenital + CAM 1 lateral) + micrófono</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Cómo colabora la IA sin alucinar</h3>
+            <p>
+              La IA (Gemini) analiza las imágenes de ambas cámaras con la cuadrícula en centímetros ya
+              dibujada, ubica el objeto y rellena únicamente los puntos de <strong>Pick</strong> y
+              <strong>Place</strong>. Toda la física y ángulos los resuelve mi motor de cinemática.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= MATEMÁTICAS Y FUNCIONES ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Ingeniería &amp; Matemáticas</span>
+          <h2>Las funciones que hacen posible el movimiento exacto</h2>
+          <p>
+            Modelo matemático implementado en <code>blitzo_serial.py</code> y <code>cinematica.py</code> para
+            convertir píxeles de cámara en ángulos y pulsos reales de servomotor.
+          </p>
+        </div>
+
+        <div class="math-grid">
+          <div class="math-card">
+            <span class="math-step">01 · Visión a Centímetros (blitzo_serial.py)</span>
+            <h3>Transformación de Píxeles a Plano Real</h3>
+            <p>
+              Al hacer clic en <strong>CAM 0 (Cenital)</strong>, las coordenadas en píxeles <code>(px, py)</code>
+              se centran respecto al origen <code>(ox, oy)</code> del robot, se escalan a centímetros y se rotan
+              según el ángulo de cámara <code>θ_rot</code>. En <strong>CAM 1 (Lateral)</strong>, la altura
+              <code>Z</code> se obtiene midiendo la distancia vertical desde la línea calibrada de la mesa.
+            </p>
+            <pre class="formula-box">dx = (px - ox) / scale
+dy = (oy - py) / scale
+X  = dx * cos(θ) + dy * sin(θ)
+Y  = -dx * sin(θ) + dy * cos(θ)
+Z  = (y_mesa - py) / px_per_z</pre>
+          </div>
+
+          <div class="math-card">
+            <span class="math-step">02 · Cinemática Inversa 3D (calculate_ik)</span>
+            <h3>Coordenadas Polares y Ley de Cosenos</h3>
+            <p>
+              Con eslabones <code>L1 = 20 cm</code>, <code>L2 = 30 cm</code> y altura de hombro
+              <code>z_shoulder = 12 cm</code>, calculo el ángulo de giro de la base con <code>atan2(x, y)</code>,
+              la distancia 3D <code>d</code> desde el hombro hasta el objetivo, y los ángulos de codo
+              (<code>θ2</code>) y hombro (<code>θ1</code>) mediante la <strong>Ley de Cosenos</strong>.
+            </p>
+            <pre class="formula-box">R = sqrt(x² + y²)
+d = sqrt(R² + (z - z_shoulder)²)
+θ2 = arccos((d² - L1² - L2²) / (2 * L1 * L2))
+θ1 = atan2(rel_z, R) + arccos((L1² + d² - L2²) / (2 * L1 * d))</pre>
+          </div>
+
+          <div class="math-card">
+            <span class="math-step">03 · Control Serial (5°/paso)</span>
+            <h3>Mapeo Lineal a Pulsos de Servo</h3>
+            <p>
+              El firmware en Arduino avanza <strong>5° por cada pulso recibido</strong>. Las funciones
+              <code>_mover_articulacion</code> y <code>alcanzar_posicion</code> convierten el alcance radial
+              (24 cm a 50 cm) y la altura <code>Z</code> (0 cm a 20 cm) en pasos discretos con tope físico de
+              seguridad (máximo 18 pasos en el codo).
+            </p>
+            <pre class="formula-box">pasos_base   = round(|θ_obj - θ_act| * base_scale / 5.0)
+pasos_hombro = round(max_hombro * (R - 24) / (50 - 24))
+pasos_codo   = min(18, round(max_codo * (20 - Z) / 20))</pre>
+          </div>
+
+          <div class="math-card">
+            <span class="math-step">04 · Ajuste Físico (_recalibrar_grupo1_para_destino)</span>
+            <h3>Compensación Cinemática de Arco</h3>
+            <p>
+              Al bajar el codo hacia la mesa, la trayectoria describe un arco natural que retrae ligeramente la
+              pinza. Para mantener la verticalidad del agarre, compenso avanzando el hombro proporcionalmente al
+              descenso del codo (y resto 1 paso al soltar en <em>Place</em>).
+            </p>
+            <pre class="formula-box">pasos_comp_hombro = round(comp_arco * (target_codo / max_codo))
+target_hombro     = nominal_hombro + pasos_comp_hombro</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA DE EVOLUCIÓN Y CAPTURAS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Galería completa</span>
+          <h2>Del primer montaje a la versión final con IA</h2>
+          <p>Haz clic en cualquier fotografía o captura para ampliarla.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo1.jpg" alt="Fase 1 de construcción del brazo robótico" class="zoomable" data-caption="Fase 1 — Primeros montajes de la estructura y pruebas de ubicación de los servomotores." />
+            <figcaption>Fase 1 · Inicio de estructura</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo2.png" alt="Fase 2 de construcción del brazo robótico" class="zoomable" data-caption="Fase 2 — Desarrollo del brazo con el mecanismo de paralelogramo para mover el codo desde la base." />
+            <figcaption>Fase 2 · Mecanismo de paralelogramo</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo3.png" alt="Fase 3 de construcción del brazo robótico" class="zoomable" data-caption="Fase 3 — Integración de la garra diseñada desde cero con microservos SG90 y cableado." />
+            <figcaption>Fase 3 · Garra propia y cableado</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo4.png" alt="Fase 4 de construcción del brazo robótico" class="zoomable" data-caption="Fase 4 — Montaje sobre base de baja fricción y preparación para pruebas con Arduino." />
+            <figcaption>Fase 4 · Base y ensamblaje</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo5.png" alt="Brazo robótico agarrando una cinta en prueba funcional" class="zoomable" data-caption="Fase 5 (Prueba Pick) — El brazo identificando y agarrando una cinta adhesiva." />
+            <figcaption>Fase 5 · Prueba funcional (Pick)</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo6.png" alt="Brazo robótico dejando la cinta en su destino" class="zoomable" data-caption="Fase 6 (Prueba Place) — Traslado y liberación precisa de la cinta en su punto objetivo." />
+            <figcaption>Fase 6 · Prueba funcional (Place)</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/brazo7.png" alt="Versión final ajustada del brazo robótico" class="zoomable" data-caption="Fase 7 (Versión final) — Brazo con ajustes finales de calibración, cámaras y acabado." />
+            <figcaption>Fase 7 · Versión final ajustada</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/serial1.jpeg" alt="Interfaz Blitzo Serial modo Visión IA con cámaras activas" class="zoomable" data-caption="Blitzo Serial (Visión & Voz IA) — Interfaz completa con las dos cámaras activas y razonamiento Gemini." />
+            <figcaption>Software · Visión &amp; Voz IA</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../imagenes brazo/serial2.jpeg" alt="Interfaz Blitzo Serial modo Control Manual y Calibración" class="zoomable" data-caption="Blitzo Serial (Control Manual & Serial) — Calibración cinemática, control por ejes y monitor Arduino." />
+            <figcaption>Software · Calibración Cinemática</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO EN FUNCIONAMIENTO ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Demo en vivo</span>
+          <h2>El brazo funcionando en pruebas reales</h2>
+          <p>
+            Este video lo grabé durante las pruebas para mostrarle a mi mamá cómo respondía la garra ya
+            armada: aquí se ve el movimiento de las articulaciones, la apertura de la pinza y cómo ejecuta
+            una rutina de agarre y traslado sobre la mesa.
+          </p>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="../imagenes brazo/demo brazo.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video HTML5.
+          </video>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Juan David Pinzón Salinas · Portafolio de Ingeniería de Sistemas</span>
+      <a href="../index.html#proyectos" style="color: var(--cyan);">← Volver al portafolio principal</a>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

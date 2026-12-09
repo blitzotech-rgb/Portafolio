@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blitzo Remote: Sistema de Escritorio Remoto | Juan David Pinzón Salinas</title>
+  <meta name="description" content="Historia y arquitectura de Blitzo Remote: túnel ngrok en puerto 8000, cliente, Blitzo Helper y Master Panel para la empresa familiar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>Juan David Pinzón <span class="brand-sub">// Blitzo Lab</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index.html#proyectos">← Volver al portafolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CABECERA DEL PROYECTO ================= -->
+    <section class="project-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <a href="../index.html#proyectos" class="back-link">← Volver a proyectos principales</a>
+        <div class="project-badge accent-green">Uso Empresarial · Redes, Túneles y Automatización</div>
+        <h1>Blitzo Remote: Sistema de Escritorio Remoto</h1>
+        <p class="hero-desc">
+          Suite de 4 aplicaciones creada para resolver un problema real en la empresa de mi abuelo
+          donde trabajan mis papás: conectarse de forma segura y estable al servidor sin depender de
+          una IP fija, con intercambio de archivos integrado al clic derecho de Windows.
+        </p>
+
+        <div class="tags" style="margin-top: 18px;">
+          <span>Python</span>
+          <span>Ngrok · Puerto 8000</span>
+          <span>API /info</span>
+          <span>Windows RDP</span>
+          <span>Menú Contextual</span>
+          <span>AC Power Recovery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORIA COMPLETA ================= -->
+    <section class="section">
+      <div class="container story-layout">
+        <article class="story-content">
+          <span class="section-tag">Historia del proyecto</span>
+          <h2>Cómo resolvimos la falta de IP fija en la empresa familiar</h2>
+
+          <p>
+            Este proyecto empezó porque mi abuelo tiene una empresa en la que trabajan mis papás.
+            Ellos utilizan un computador en casa de mi abuelo como servidor, al cual se conectan con la
+            aplicación de Escritorio Remoto integrada en Windows. Para que eso funcionara necesitaban
+            tener una IP fija: antes la tenían, pero cambiaron de empresa de internet y el nuevo
+            proveedor ya no la permitía. Luego pasaron a usar un programa para manejar la IP, pero con
+            el tiempo ese programa falló y se quedaron sin servidor. Como de verdad lo necesitaban para
+            trabajar, me ofrecí a hacer mi propio programa para que pudieran conectarse.
+          </p>
+
+          <p>
+            Al principio no tenía claro del todo cómo hacerlo, pero con algo de orientación de IA pude
+            dar con la solución: monté un puente con <strong>ngrok</strong> que da una dirección fija a
+            la cual apuntar. Con eso tomé el <strong>puerto 8000</strong> del computador servidor para
+            que por ese túnel llegaran todas las solicitudes, tanto para consultar la lista de usuarios
+            e información del servidor como para enlazar la conexión.
+          </p>
+
+          <h3>El Cliente, el Servidor y el problema de los cortes de luz</h3>
+          <p>
+            Después hice el <strong>Cliente</strong> para mis papás. Es sencillo y va directo al grano:
+            cuando se abre envía la solicitud <code>/info</code> y el servidor le responde cómo está en
+            ese momento —si tiene conexión, cuántos usuarios hay trabajando y si está saturado—. Luego
+            le agregué guardado de contraseñas y armé un panel web en el servidor donde se pueden ver
+            las conexiones, desde qué IP entran, los nombres de los equipos y a qué hora se conectaron.
+          </p>
+          <p>
+            Pero había un detalle importante: yo había activado el <em>AC Power Recovery</em> en la BIOS
+            para que si se iba la luz y volvía, el computador se prendiera solo, pero al iniciarse así
+            no más el programa no arrancaba. Entonces configuré un desbloqueo automático para que el
+            servidor pudiera iniciar el programa y le agregué una función de seguridad: si el programa
+            detecta que arrancó junto con el PC de esa forma, <strong>bloquea la pantalla automáticamente
+            después de iniciarse</strong> para mantener el equipo protegido.
+          </p>
+
+          <h3>Blitzo Helper: intercambio de archivos y portapapeles</h3>
+          <p>
+            Ya con la conexión funcionando apareció otro problema: no se podía intercambiar el
+            portapapeles directamente y mis papás lo necesitaban para trabajar. Para resolverlo integré
+            en <strong>Blitzo Helper</strong> una función para intercambiar archivos entre PCs
+            agregando un botón nuevo al hacer <strong>clic derecho</strong> sobre cualquier archivo.
+          </p>
+          <p>
+            Además, como no podía replicar el portapapeles tradicional tal cual, creé una carpeta de
+            temporales que se limpia automáticamente cada 3 días: el último archivo enviado se copia
+            al portapapeles normal, y agregué otro botón en el clic derecho para poder pegar cualquier
+            archivo que siga en esa carpeta dentro de un rango de 2 días atrás.
+          </p>
+
+          <h3>Master Panel de administración</h3>
+          <p>
+            Por último, creé una cuarta aplicación enfocada en administración y soporte para mí, desde
+            donde puedo consultar el estado del servidor, revisar los logs, ver los usuarios conectados
+            y sus IPs, y subir actualizaciones del sistema.
+          </p>
+        </article>
+
+        <!-- ================= RESUMEN TÉCNICO LATERAL ================= -->
+        <aside class="story-sidebar">
+          <div class="sidebar-card">
+            <h3>Los 4 módulos del sistema</h3>
+            <ul>
+              <li><strong>1. Servidor + Panel Web:</strong> Escucha en el puerto 8000 detrás del túnel ngrok, expone <code>/info</code> y registra IPs, equipos y horarios.</li>
+              <li><strong>2. Cliente:</strong> Interfaz simple para mis papás con estado en vivo y conexión directa.</li>
+              <li><strong>3. Blitzo Helper:</strong> Integración con el clic derecho de Windows para enviar archivos y pegar temporales recientes.</li>
+              <li><strong>4. Master Panel:</strong> Consola de control para ver logs, conectados, IPs y desplegar updates.</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Resiliencia y seguridad</h3>
+            <p>
+              Pensado para funcionar sin supervisión física: si hay un corte eléctrico, el PC enciende
+              con <em>AC Power Recovery</em>, levanta el túnel/servidor y vuelve a bloquear la sesión
+              de Windows automáticamente.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA DE CAPTURAS ================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Galería del sistema</span>
+          <h2>Los 4 módulos y su integración en Windows</h2>
+          <p>Haz clic en cualquier captura para verla en tamaño completo.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="media-box">
+            <img src="../fotos remote/cliente.png" alt="Blitzo Remote Cliente" class="zoomable" data-caption="Blitzo Remote Cliente — Pantalla principal para consultar /info y conectarse al servidor." />
+            <figcaption>1 · Cliente de Conexión</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos remote/panel web.png" alt="Panel web del servidor Blitzo Remote" class="zoomable" data-caption="Panel Web del Servidor — Monitoreo de equipos conectados, direcciones IP y horas de acceso." />
+            <figcaption>2 · Panel Web del Servidor</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos remote/helper.png" alt="Blitzo Helper para archivos y temporales" class="zoomable" data-caption="Blitzo Helper — Gestión de intercambio de archivos y limpieza automática de temporales cada 3 días." />
+            <figcaption>3 · Blitzo Helper</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos remote/subir a blitzo.png" alt="Botón Subir a Blitzo en el clic derecho de Windows" class="zoomable" data-caption="Menú contextual (clic derecho) — Opción directa para enviar cualquier archivo al servidor/PC remoto." />
+            <figcaption>4 · Clic derecho: Subir a Blitzo</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos remote/pegar anterior.png" alt="Botón Pegar anterior en el clic derecho de Windows" class="zoomable" data-caption="Menú contextual (clic derecho) — Opción para pegar archivos recientes guardados en la carpeta temporal (últimos 2 días)." />
+            <figcaption>5 · Clic derecho: Pegar anterior</figcaption>
+          </figure>
+
+          <figure class="media-box">
+            <img src="../fotos remote/master panel.png" alt="Master Panel de administración" class="zoomable" data-caption="Master Panel — Aplicación de administración para consultar estado, logs, IPs conectadas y subir updates." />
+            <figcaption>6 · Master Panel (Admin)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Juan David Pinzón Salinas · Portafolio de Ingeniería de Sistemas</span>
+      <a href="../index.html#proyectos" style="color: var(--cyan);">← Volver al portafolio principal</a>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

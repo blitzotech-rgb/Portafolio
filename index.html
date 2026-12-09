@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan David Pinzón Salinas | Portafolio de Ingeniería de Sistemas &amp; Robótica</title>
+  <meta name="description" content="Portafolio de proyectos de software, inteligencia artificial, robótica y herramientas empresariales desarrollados antes de grado 11." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= NAVEGACIÓN ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot"></span>
+        <span>Juan David Pinzón <span class="brand-sub">// Blitzo Lab</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#evolucion">Evolución</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-content">
+        <div class="badge">
+          <span class="pulse"></span>
+          Estudiante de Bachillerato · Aspirante a Ingeniería de Sistemas
+        </div>
+
+        <h1>
+          Construyo <span class="gradient-text">software, robótica e IA</span>
+          que resuelven problemas reales.
+        </h1>
+
+        <p class="hero-desc">
+          Soy estudiante de bachillerato en Colombia y creador del ecosistema
+          <strong>Blitzo</strong>. Desde mi primer programa para una caja registradora
+          hasta un brazo robótico con visión por computador y una herramienta de escritorio
+          remoto usada en una empresa real, aprendo construyendo.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary">Ver proyectos estrella</a>
+          <a href="#sobre-mi" class="btn btn-secondary">Mi historia</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value">+10</span>
+            <span class="stat-label">Aplicaciones y módulos propios</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">En uso real</span>
+            <span class="stat-label">Escritorio remoto en empresa familiar</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">IA + Hardware</span>
+            <span class="stat-label">Arduino, doble cámara y visión espacial</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">Python Jr.</span>
+            <span class="stat-label">Certificado + HTML, Java y móvil</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTOS ESTRELLA ================= -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Proyectos Estrella</span>
+          <h2>Ingeniería aplicada de principio a fin</h2>
+          <p>
+            Cada proyecto nació de una necesidad real o de un reto técnico.
+            Haz clic en cualquier captura para verla en pantalla completa.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROYECTO 1: BRAZO ROBÓTICO -->
+          <article class="project-card featured">
+            <div class="project-media dual-media">
+              <figure class="media-box">
+                <img
+                  src="imagenes brazo/serial1.jpeg"
+                  alt="Interfaz Blitzo Serial en modo Visión y Acción Gemini con cámaras activas"
+                  class="zoomable"
+                  data-caption="Blitzo Serial — Módulo de Visión Espacial Dual-Cam con cámaras reales y comandos por voz/IA para Pick & Place."
+                />
+                <figcaption>Blitzo Serial · Visión &amp; Voz IA</figcaption>
+              </figure>
+              <figure class="media-box">
+                <img
+                  src="imagenes brazo/serial2.jpeg"
+                  alt="Interfaz Blitzo Serial en modo Control Manual, Calibración Cinemática y Monitor Arduino"
+                  class="zoomable"
+                  data-caption="Blitzo Serial — Control manual de motores, calibración cinemática (XYZ) y monitor serial Arduino en tiempo real."
+                />
+                <figcaption>Blitzo Serial · Control Cinemático &amp; Serial</figcaption>
+              </figure>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-badge accent-cyan">Feria de Ciencias · Robótica + IA</span>
+                <h3>Blitzo Serial: Brazo Robótico con Visión Espacial</h3>
+              </div>
+
+              <div class="project-details">
+                <p>
+                  <strong>El reto:</strong> Crear un brazo robótico capaz de identificar objetos y
+                  ejecutar rutinas de <em>Pick &amp; Place</em> sin depender de diseños genéricos copiados de internet.
+                </p>
+                <p>
+                  <strong>La solución:</strong> Diseñé la garra desde cero y construí un sistema con
+                  <strong>doble cámara</strong> (cenital y lateral), comunicación serial con <strong>Arduino</strong>,
+                  calibración cinemática por ejes (X, Y, Z) y control por voz e inteligencia artificial (Gemini)
+                  para interpretar órdenes naturales como <em>"Mueve el cilindro verde a donde apunta mi dedo"</em>.
+                </p>
+              </div>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>Arduino</span>
+                  <span>Visión por Computador</span>
+                  <span>Gemini IA</span>
+                  <span>Diseño Mecánico</span>
+                </div>
+                <a href="proyectos/brazo-robotico.html" class="btn-more">Ver más e historia →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 2: ESCRITORIO REMOTO -->
+          <article class="project-card">
+            <div class="project-media dual-media">
+              <figure class="media-box">
+                <img
+                  src="fotos remote/cliente.png"
+                  alt="Interfaz de Blitzo Remote Cliente"
+                  class="zoomable"
+                  data-caption="Blitzo Remote Cliente — Consulta el estado del servidor (/info), usuarios activos y conecta por escritorio remoto."
+                />
+                <figcaption>Cliente · Estado y Conexión</figcaption>
+              </figure>
+              <figure class="media-box">
+                <img
+                  src="fotos remote/panel web.png"
+                  alt="Panel web del servidor Blitzo Remote"
+                  class="zoomable"
+                  data-caption="Panel Web del Servidor — Monitoreo de conexiones activas, IPs, nombres de equipo y horarios."
+                />
+                <figcaption>Servidor · Panel Web</figcaption>
+              </figure>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-badge accent-green">Uso Empresarial · Redes &amp; Túneles</span>
+                <h3>Blitzo Remote: Sistema de Escritorio Remoto</h3>
+              </div>
+
+              <div class="project-details">
+                <p>
+                  <strong>El reto:</strong> La empresa de mi familia perdió la IP fija al cambiar de proveedor
+                  de internet y quedó sin poder conectarse al servidor por Escritorio Remoto de Windows.
+                </p>
+                <p>
+                  <strong>La solución:</strong> Armé una suite de 4 módulos sobre un túnel de <strong>ngrok</strong>
+                  en el puerto 8000: servidor con autoarranque seguro tras cortes de luz, cliente con consulta
+                  <code>/info</code>, <em>Blitzo Helper</em> en clic derecho para intercambiar archivos y un
+                  <em>Master Panel</em> de administración y logs.
+                </p>
+              </div>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>Ngrok / Puerto 8000</span>
+                  <span>Cliente-Servidor</span>
+                  <span>Windows Shell</span>
+                </div>
+                <a href="proyectos/blitzo-remote.html" class="btn-more">Ver más e historia →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 3: BLITZO OBSIDIAN -->
+          <article class="project-card">
+            <div class="project-media dual-media">
+              <figure class="media-box">
+                <img
+                  src="fotos obsidian/blitzo en conversacion.png"
+                  alt="Interfaz de Blitzo Obsidian en conversación"
+                  class="zoomable"
+                  data-caption="Blitzo Obsidian — Interfaz principal de conversación con IA, análisis de pantalla y respaldo multi-API."
+                />
+                <figcaption>PC · Agente Obsidian</figcaption>
+              </figure>
+              <figure class="media-box">
+                <img
+                  src="fotos obsidian/app mobil.png"
+                  alt="Aplicación móvil complementaria de Blitzo Obsidian"
+                  class="zoomable"
+                  data-caption="App Móvil Híbrida — Funciona fuera de casa y al llegar se conecta al servidor local del PC."
+                />
+                <figcaption>Móvil · App Híbrida</figcaption>
+              </figure>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-badge accent-purple">Agente IA · Escritorio + Móvil Híbrido</span>
+                <h3>Blitzo Obsidian: Asistente Personal con IA</h3>
+              </div>
+
+              <div class="project-details">
+                <p>
+                  <strong>El reto:</strong> Crear un asistente de IA propio inspirado en conceptos como
+                  <em>Jarvis</em>, que no solo respondiera texto sino que entendiera el contexto de la pantalla
+                  y funcionara tanto en el computador como en el celular.
+                </p>
+                <p>
+                  <strong>La solución:</strong> Evolucionó desde un agente proactivo hasta una interfaz
+                  minimalista ("menos es más") con análisis de pantalla, barra rápida por atajo de teclado,
+                  respaldo automático entre <strong>Gemini</strong> y <strong>Grok</strong>, y una app móvil
+                  con conexión híbrida (nube externa / servidor local en casa).
+                </p>
+              </div>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>Gemini + Grok API</span>
+                  <span>App Móvil Híbrida</span>
+                  <span>Visión de Pantalla</span>
+                </div>
+                <a href="proyectos/blitzo-obsidian.html" class="btn-more">Ver más e historia →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 4: BLITZO COMPOSITOR -->
+          <article class="project-card">
+            <div class="project-media dual-media">
+              <figure class="media-box">
+                <img
+                  src="fotos compositor/seccion de escritura de letra.png"
+                  alt="Blitzo Compositor — Escritura de letra, acordes y círculo armónico"
+                  class="zoomable"
+                  data-caption="Blitzo Compositor — Editor de letra, grados del círculo armónico e inspector visual de acordes."
+                />
+                <figcaption>Letra, Acordes y Círculos</figcaption>
+              </figure>
+              <figure class="media-box">
+                <img
+                  src="fotos compositor/parte de bateria y bajo.png"
+                  alt="Blitzo Compositor — Módulo de batería y bajo"
+                  class="zoomable"
+                  data-caption="Blitzo Compositor — Sección de batería con efectos y composición en bajo para armar banda completa."
+                />
+                <figcaption>Batería, Bajo y Banda</figcaption>
+              </figure>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-badge accent-amber">Software Creativo · Música + IA</span>
+                <h3>Blitzo Compositor: Estudio Musical</h3>
+              </div>
+
+              <div class="project-details">
+                <p>
+                  <strong>El reto:</strong> Mientras aprendía guitarra y composición, necesitaba tener en un
+                  solo lugar las escalas y los acordes de cada círculo sin tener que memorizarlo todo ni
+                  saltar entre aplicaciones.
+                </p>
+                <p>
+                  <strong>La solución:</strong> Construí un estudio completo que va desde letras, escalas y
+                  acordes con audio real hasta bajo, batería con efectos, secuenciador para cuadrar en qué
+                  momento suena cada instrumento (banda completa) y apoyo con IA.
+                </p>
+              </div>
+
+              <div class="project-footer">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>Audio &amp; Síntesis</span>
+                  <span>Teoría Musical</span>
+                  <span>Gemini IA</span>
+                </div>
+                <a href="proyectos/blitzo-compositor.html" class="btn-more">Ver más e historia →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVOLUCIÓN / LÍNEA DE TIEMPO ================= -->
+    <section id="evolucion" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Línea de tiempo</span>
+          <h2>Cómo ha evolucionado mi camino programando</h2>
+          <p>
+            Desde mis primeros scripts por curiosidad hasta sistemas completos de robótica, redes e IA.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">2024 · El inicio</span>
+              <h3>Curso de Python &amp; Máquina Registradora (Consola y Visual)</h3>
+              <p>
+                Durante mi curso de Python, en un rato libre hice por mi cuenta una máquina
+                registradora sencilla en consola (<code>maquinareg.py</code>). Para el proyecto de grado,
+                en vez de usar las plantillas de juegos que daban en clase, decidí llevar mi propia idea
+                a una interfaz visual completa con control de inventario, total recaudado, modo
+                <em>admin</em> y estadísticas de productos más y menos vendidos. Me costó bastante al
+                principio, y colaboré con mi mejor amiga (la misma del brazo robótico), quien diseñó el
+                fondo y todas las ilustraciones a mano.
+              </p>
+              <div class="evo-thumbs evo-thumbs-3">
+                <img
+                  src="assets/images/maquina-reg-menu.jpg"
+                  alt="Menú de inicio de MAQUINA_REG con opciones selección y admin"
+                  class="zoomable"
+                  data-caption="MAQUINA_REG — Pantalla de inicio con acceso a caja (selección) y administración."
+                />
+                <img
+                  src="assets/images/maquina-reg-caja.jpg"
+                  alt="Interfaz visual de caja con stock, precios, clientes y total recaudado"
+                  class="zoomable"
+                  data-caption="MAQUINA_REG — Caja visual con control de stock, precios, conteo de clientes e ilustraciones hechas a mano."
+                />
+                <img
+                  src="assets/images/maquina-reg-stats.jpg"
+                  alt="Vista de estadísticas mostrando producto más y menos comprado"
+                  class="zoomable"
+                  data-caption="MAQUINA_REG — Módulo de estadísticas automáticas con el producto más y menos vendido."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">2024 · Desarrollo Web</span>
+              <h3>Primera página web en equipo</h3>
+              <p>
+                Ese mismo año nos pidieron crear una página web en el colegio y, junto con mi mejor
+                amiga (la misma del diseño de la registradora y el brazo), creamos nuestra página
+                entre los dos.
+              </p>
+              <div class="evo-thumbs">
+                <img
+                  src="assets/images/primera-web-2024.jpg"
+                  alt="Primera página web de películas y series creada en 2024"
+                  class="zoomable"
+                  data-caption="Primera página web (2024) — Sitio de películas y series creado en equipo para el colegio."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">Enero 2026 · El regreso</span>
+              <h3>Blitzo Command Hub (El primer intento de Jarvis)</h3>
+              <p>
+                Tras un año sin programar de lleno, volví con la idea suelta de armar mi propio asistente
+                tipo <em>Jarvis</em>. Empecé con un módulo sencillo de IA y fui sumándole notas,
+                calendario, app móvil y juegos propios como <strong>Tetris, Snake y Space Invaders</strong>.
+                Al final creció tanto que perdió su enfoque de IA, pero ahí nació la idea de crear un
+                asistente con personalidad propia.
+              </p>
+              <div class="evo-thumbs">
+                <img
+                  src="assets/images/blitzo-command-hub.jpg"
+                  alt="Blitzo Command Hub interfaz principal"
+                  class="zoomable"
+                  data-caption="Blitzo Command Hub — Mi primer asistente multifunción con chat IA, notas y calendario."
+                />
+                <img
+                  src="assets/images/blitzo-extras.jpg"
+                  alt="Blitzo Command Hub zona de extras con Tetris, Snake y Space Invaders"
+                  class="zoomable"
+                  data-caption="Zona de Extras de Command Hub — Macros, temporizadores y juegos como Tetris, Snake y Space Invaders."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">2026 · Menos es más</span>
+              <h3>Blitzo Obsidian</h3>
+              <p>
+                Después de dejar reposar las ideas de <em>Command Hub</em>, volví con un enfoque limpio y
+                centrado únicamente en la IA: análisis de pantalla, barra de preguntas rápidas, respaldo
+                entre Gemini y Grok, y una app móvil con conexión híbrida.
+              </p>
+              <a href="proyectos/blitzo-obsidian.html" class="timeline-link">Ver proyecto completo →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">Feria de Ciencias · Hardware + Matemáticas</span>
+              <h3>Brazo Robótico con Visión Espacial (Blitzo Serial)</h3>
+              <p>
+                Construido desde cero junto a mi mejor amiga sin copiar diseños de YouTube: mecanismo de
+                paralelogramo, garra propia, doble cámara, cinemática inversa 3D y control por voz e IA.
+              </p>
+              <a href="proyectos/brazo-robotico.html" class="timeline-link">Ver proyecto completo →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">Software Creativo · Música</span>
+              <h3>Blitzo Compositor</h3>
+              <p>
+                Estudio musical hecho a mi medida para aprender y componer: escalas y acordes por círculo,
+                bajo, batería con efectos, secuenciador de banda completa e IA.
+              </p>
+              <a href="proyectos/blitzo-compositor.html" class="timeline-link">Ver proyecto completo →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="evo-step">Solución Empresarial · Ecosistema</span>
+              <h3>Blitzo Remote &amp; Blitzo Tools</h3>
+              <p>
+                Luego de un breve descanso, desarrollé <strong>Blitzo Remote</strong> para devolverle la
+                conexión remota a la empresa familiar tras perder la IP fija (túnel ngrok, cliente,
+                <em>Helper</em> y <em>Master Panel</em>). En paralelo, en un rato de espera armé
+                <strong>Blitzo Tools</strong> como lanzador rápido en la bandeja del sistema para abrir
+                todo mi ecosistema.
+              </p>
+              <div class="timeline-actions">
+                <a href="proyectos/blitzo-remote.html" class="timeline-link">Ver Blitzo Remote →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE MÍ ================= -->
+    <section id="sobre-mi" class="section">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="section-tag">Sobre mí</span>
+          <h2>Por qué quiero estudiar Ingeniería de Sistemas</h2>
+          <p>
+            Como se puede ver en toda esta página, soy una persona a la que le encanta crear cosas.
+            Desde niño tuve claro que lo mío eran los sistemas; cuando vi <em>Iron Man</em> confirmé
+            lo que quería hacer y ese día me propuse construir su armadura. Años después, mi proyecto
+            más grande no es esa armadura física, sino construir su inteligencia artificial.
+          </p>
+          <p>
+            Crecí escuchando a mi mamá decirme una frase que me marcó: <em>"no hagas algo por hacerlo;
+            si vas a hacer algo, haz el mejor"</em>. Esa mentalidad es la que me mueve. Por eso, cuando
+            arranco un proyecto o me propongo un reto, no sé parar hasta verlo funcionar y pulirlo al
+            máximo. Quiero estudiar <strong>Ingeniería de Sistemas</strong> para tener las bases
+            científicas y técnicas que me permitan llevar ese sueño mucho más lejos y construir sistemas
+            inteligentes que realmente marquen una diferencia.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <h4>Aprendizaje autónomo</h4>
+            <p>Certificado Jr. en Python y desarrollo continuo de interfaces, redes y hardware sin esperar a la universidad.</p>
+          </div>
+          <div class="highlight-item">
+            <h4>Pensamiento de producto</h4>
+            <p>Software pensado para usuarios reales, desde mis compañeros en la feria de ciencias hasta la empresa familiar.</p>
+          </div>
+          <div class="highlight-item">
+            <h4>Integración Hardware + IA</h4>
+            <p>Experiencia conectando Arduino, sensores, joysticks y cámaras con modelos de lenguaje y visión.</p>
+          </div>
+          <div class="highlight-item">
+            <h4>Voluntariado &amp; Producción en Vivo</h4>
+            <p>Apoyo técnico semanal en sonido, transmisión con vMix y operación de cámaras con joystick, incluyendo eventos y conciertos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HABILIDADES ================= -->
+    <section id="habilidades" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Stack Técnico</span>
+          <h2>Herramientas con las que construyo</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Lenguajes</h3>
+            <ul>
+              <li><strong>Python</strong> — Nivel Jr. certificado (mi lenguaje principal)</li>
+              <li><strong>HTML &amp; CSS</strong> — Interfaces web y paneles</li>
+              <li><strong>Java</strong> — Bases y lectura de código orientada a objetos</li>
+              <li><strong>Arduino (C/C++)</strong> — Control de actuadores y serial</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Áreas de Especialidad</h3>
+            <ul>
+              <li>Integración de APIs de IA (Gemini, visión y voz)</li>
+              <li>Comunicación Cliente-Servidor y redes locales</li>
+              <li>Robótica educativa y cinemática básica</li>
+              <li>Integración PC ↔ Móvil (QR / Puente Web)</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Hardware &amp; Producción en Vivo</h3>
+            <ul>
+              <li>Arduino, pantallas LCD/OLED, botones y joysticks</li>
+              <li>Sistemas dual-cam y captura de video en vivo</li>
+              <li>Diseño de garras y mecanismos para feria de ciencias</li>
+              <li>Operación audiovisual con <strong>vMix</strong>, consola de sonido y cámaras PTZ con joystick</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section id="contacto" class="section">
+      <div class="container contact-box">
+        <span class="section-tag">Contacto</span>
+        <h2>¿Hablamos?</h2>
+        <p>
+          Si estás revisando mi postulación a beca o quieres ver el código y demos en vivo de
+          alguno de estos proyectos, puedes contactarme directamente:
+        </p>
+
+        <div class="contact-actions">
+          <button class="btn btn-primary" id="copyEmailBtn" data-email="blitzo.tech@gmail.com">
+            Copiar correo: blitzo.tech@gmail.com
+          </button>
+
+          <a href="https://github.com/blitzotech-rgb" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            GitHub: @blitzotech-rgb
+          </a>
+        </div>
+        <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Juan David Pinzón Salinas · Portafolio de Ingeniería de Sistemas</span>
+      <span class="footer-note">Construido con HTML, CSS y JS puro</span>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX PARA CAPTURAS ================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- ================= MODAL VER MÁS (DETALLE DE PROYECTO) ================= -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar detalle">&times;</button>
+      <span class="project-badge" id="modalBadge"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-gallery" id="modalGallery"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
